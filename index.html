@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MEWER TAB</title>
+    <link rel="icon" type="image/x-icon" href="icon.png" />
+  </head>
+  <style>
+    @font-face {
+      font-family: FIXEDSYS;
+      src: url(FSEX302.ttf);
+    }
+    body {
+      background-color: rgb(137, 207, 240);
+      margin: 0%;
+    }
+    p {
+      font-family: FIXEDSYS;
+      font-weight: 1000;
+      font-size: 150px;
+      text-shadow: 100px 100px 0px gray, -100px -100px 0px white;
+      text-align: center;
+    }
+    input {
+      margin: 4%;
+      margin-top: 0%;
+      width: 90%;
+      padding: 1%;
+      font-size: 50px;
+      background-color: transparent;
+      font-family: FIXEDSYS;
+      font-weight: 1000;
+      border: none;
+      border-bottom: 10px solid black;
+      border-radius: 10px;
+      outline: none;
+    }
+    .monkeytype {
+      margin-left: 10%;
+      width: 20%;
+      height: 20%;
+      image-rendering: pixelated;
+    }
+    .youtube {
+      width: 18%;
+      image-rendering: pixelated;
+      right: 50%;
+      transform: translateX(68%);
+    }
+    .deadshot {
+      width: 15%;
+      image-rendering: pixelated;
+      transform: translateX(170%);
+      margin-right: 10%;
+    }
+  </style>
+  <body>
+    <p>LOREM IPSUM</p>
+    <form onsubmit="redirectToBraveSearch(event)" autocomplete="off">
+      <input
+        type="text"
+        id="searchBox"
+        placeholder="Type your search and press Enter"
+        required
+      />
+    </form>
+
+    <div>
+      <a href="https://www.monkeytype.com">
+        <img src="monkeytype100px.png" alt="monkeytype" class="monkeytype" />
+      </a>
+      <a href="https://www.youtube.com/">
+        <img src="youtube100px.png" alt="youtube" class="youtube" />
+      </a>
+      <a href="https://www.deadshot.io">
+        <img src="deadshot100px.png" alt="deadshot" class="deadshot" />
+      </a>
+    </div>
+    <script>
+      function redirectToBraveSearch(event) {
+        event.preventDefault(); // Prevent form submission
+        const query = document.getElementById("searchBox").value.trim();
+        if (query) {
+          const url = `https://search.brave.com/search?q=${encodeURIComponent(
+            query
+          )}&source=desktop`;
+          window.location.href = url; // Redirect to the search URL
+        }
+      }
+    </script>
+  </body>
+</html>
